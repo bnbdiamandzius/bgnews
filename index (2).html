@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БГ Новини - Актуални събития</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a3a8f 0%, #2c5aa0 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffcc00;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo-text span {
+            color: #ffcc00;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover, nav ul li a.active {
+            background: rgba(255,255,255,0.2);
+            color: #ffcc00;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1588681664899-f142ff2dc9b1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .news-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .main-news {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #1a3a8f;
+            color: #1a3a8f;
+        }
+        
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .news-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .news-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .news-content {
+            padding: 1rem;
+        }
+        
+        .news-category {
+            background: #1a3a8f;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .news-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .news-summary {
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #888;
+            font-size: 0.8rem;
+        }
+        
+        .ad-section {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .ad-placeholder {
+            background: #f0f4f8;
+            border: 2px dashed #ccc;
+            padding: 3rem 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+            color: #888;
+        }
+        
+        .article-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            margin: 2rem auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            padding: 1.5rem;
+            background: #1a3a8f;
+            color: white;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: white;
+        }
+        
+        .modal-body {
+            padding: 2rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .article-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+        
+        .article-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #1a3a8f;
+        }
+        
+        .article-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .article-content {
+            line-height: 1.8;
+        }
+        
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .article-content h2 {
+            margin: 2rem 0 1rem;
+            color: #1a3a8f;
+        }
+        
+        .article-content h3 {
+            margin: 1.5rem 0 0.5rem;
+            color: #2c5aa0;
+        }
+        
+        .article-content blockquote {
+            border-left: 4px solid #1a3a8f;
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: #555;
+        }
+        
+        .article-content ul, .article-content ol {
+            margin: 1rem 0 1rem 2rem;
+        }
+        
+        .article-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .load-more {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: #1a3a8f;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: background 0.3s;
+        }
+        
+        .load-more:hover {
+            background: #2c5aa0;
+        }
+        
+        footer {
+            background: #1a3a8f;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+            color: #ffcc00;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-container {
+                margin-bottom: 1rem;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .news-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 1rem;
+            }
+            
+            .article-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?ixlib=rb-1.2.1&auto=format&fit=crop&w=100&q=80" alt="БГ Новини" class="logo-image">
+                    <div class="logo-text">БГ<span>Новини</span></div>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active" onclick="filterNews('всички')">Начало</a></li>
+                        <li><a href="#" onclick="filterNews('политика')">Политика</a></li>
+                        <li><a href="#" onclick="filterNews('икономика')">Икономика</a></li>
+                        <li><a href="#" onclick="filterNews('спорт')">Спорт</a></li>
+                        <li><a href="#" onclick="filterNews('технологии')">Технологии</a></li>
+                        <li><a href="#" onclick="filterNews('здраве')">Здраве</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Актуални новини в реално време</h1>
+                <p>Последните събития от България и света - пълна информация за всяка тема</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="ad-section">
+            <h2>Рекламна зона</h2>
+            <div class="ad-placeholder" id="adHeader">
+                Google AdSense реклами ще се показват тук
+            </div>
+        </div>
+
+        <section class="news-section">
+            <div class="main-news">
+                <h2 class="section-title">Последни новини</h2>
+                <div class="news-grid" id="newsContainer">
+                    <!-- Новостите ще се зареждат тук -->
+                </div>
+                <button class="load-more" onclick="loadMoreNews()">Зареди още новини</button>
+            </div>
+            
+            <div class="sidebar">
+                <div class="ad-section">
+                    <h3>Препоръчани</h3>
+                    <div class="ad-placeholder" id="adSidebar1" style="padding: 1.5rem;">
+                        Препоръчани статии
+                    </div>
+                </div>
+                
+                <div class="ad-section">
+                    <h3>Топ новини</h3>
+                    <div id="topNews">
+                        <!-- Топ новините ще се зареждат тук -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="ad-section">
+            <h2>Партньорски реклами</h2>
+            <div class="ad-placeholder" id="adFooter">
+                Зона за партньорски реклами
+            </div>
+        </div>
+    </div>
+
+    <!-- Модален прозорец за пълна статия -->
+    <div class="article-modal" id="articleModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Заглавие на статията</h2>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Съдържанието на статията ще се зарежда тук -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>За нас</h3>
+                    <p>БГ Новини - вашият източник на актуална информация с пълно покритие на всички важни събития.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Бързи връзки</h3>
+                    <ul>
+                        <li><a href="#">Контакти</a></li>
+                        <li><a href="#">Редакция</a></li>
+                        <li><a href="#">Условия за ползване</a></li>
+                        <li><a href="#">Политика за поверителност</a></li>
+                        <li><a href="#">Рекламирайте при нас</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Категории</h3>
+                    <ul>
+                        <li><a href="#" onclick="filterNews('политика')">Политика</a></li>
+                        <li><a href="#" onclick="filterNews('икономика')">Икономика</a></li>
+                        <li><a href="#" onclick="filterNews('спорт')">Спорт</a></li>
+                        <li><a href="#" onclick="filterNews('технологии')">Технологии</a></li>
+                        <li><a href="#" onclick="filterNews('здраве')">Здраве</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 БГ Новини. Всички права запазени.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Симулирани данни за новини с много съдържание
+        const newsDatabase = [
+            // ПОЛИТИКА - 4 статии
+            {
+                id: 1,
+                title: "Правителството обяви нови мерки за икономиката",
+                summary: "Министерският съвет одобри пакет от икономически реформи, насочени към подпомагане на бизнеса.",
+                category: "политика",
+                date: "15 ноември 2023",
+                source: "БТА",
+                image: "https://images.unsplash.com/photo-1551135049-8a33b42738b5?w=600",
+                content: `
+                    <img src="https://images.unsplash.com/photo-1551135049-8a33b42738b5?w=800" alt="Правителство" class="article-image">
+                    <div class="article-meta">
+                        <span><strong>Категория:</strong> Политика</span>
+                        <span><strong>Дата:</strong> 15 ноември 2023</span>
+                        <span><strong>Източник:</strong> БТА</span>
+                    </div>
+                    <div class="article-content">
+                        <p>Правителството представи днес нов пакет от икономически мерки, насочени към подкрепа на малкия и средния бизнес в страната.</p>
+                        <h2>Основните мерки включват:</h2>
+                        <ul>
+                            <li>Намаляване на данъчната тежест за предприятията</li>
+                            <li>Създаване на гаранционен фонд за кредитиране</li>
+                            <li>Стимули за експортно ориентирани компании</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 2,
+                title: "Нов закон за дигиталните услуги в народното събрание",
+                summary: "Депутати обсъждат законодателни промени, които ще регулират дигиталния пазар.",
+                category: "политика",
+                date: "14 ноември 2023",
+                source: "Нова ТВ",
+                image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600",
+                content: `<p>Съдържание на статията за дигиталните услуги...</p>`
+            },
+            {
+                id: 3,
+                title: "Местни избори 2023: Първи резултати",
+                summary: "Избирателите излязоха да гласуват за нови кметове и общински съветници.",
+                category: "политика",
+                date: "13 ноември 2023",
+                source: "БНТ",
+                image: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=600",
+                content: `<p>Съдържание на статията за изборите...</p>`
+            },
+            {
+                id: 4,
+                title: "България ще получи допълнителни еврофондове",
+                summary: "ЕС одобри допълнително финансиране за инфраструктурни проекти в страната.",
+                category: "политика",
+                date: "12 ноември 2023",
+                source: "Евронюз",
+                image: "https://images.unsplash.com/photo-1605000797499-95a51c5269ae?w=600",
+                content: `<p>Съдържание на статията за еврофондовете...</p>`
+            },
+
+            // ИКОНОМИКА - 4 статии
+            {
+                id: 5,
+                title: "Български стартъп привлече инвестиция от 5 млн. евро",
+                summary: "Технологична компания от София успее да привлече значителна инвестиция от международен фонд.",
+                category: "икономика",
+                date: "14 ноември 2023",
+                source: "Capital",
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600",
+                content: `<p>Съдържание на статията за стартъпа...</p>`
+            },
+            {
+                id: 6,
+                title: "Инфлацията продължава да спада през октомври",
+                summary: "Потребителските цени намаляват за четвърти пореден месец, съобщава НСИ.",
+                category: "икономика",
+                date: "13 ноември 2023",
+                source: "НСИ",
+                image: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?w=600",
+                content: `<p>Съдържание на статията за инфлацията...</p>`
+            },
+            {
+                id: 7,
+                title: "Рекорден ръст на заплатите в IT сектора",
+                summary: "Средните заплати в технологиичния сектор надхвърлиха 4000 лв., показва проучване.",
+                category: "икономика",
+                date: "12 ноември 2023",
+                source: "JobTiger",
+                image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600",
+                content: `<p>Съдържание на статията за заплатите...</p>`
+            },
+            {
+                id: 8,
+                title: "Туризмът отчете рекордна година",
+                summary: "Броят на чуждестранните туристи през лятото надхвърли 8 милиона, съобщава министерството.",
+                category: "икономика",
+                date: "11 ноември 2023",
+                source: "МТИТС",
+                image: "https://images.unsplash.com/photo-1506929562872-bb421503ef21?w=600",
+                content: `<p>Съдържание на статията за туризма...</p>`
+            },
+
+            // СПОРТ - 4 статии
+            {
+                id: 9,
+                title: "Националният отбор по футбол с важна победа",
+                summary: "Българският национален отбор спечели ключова среща в квалификациите за Европейското първенство.",
+                category: "спорт",
+                date: "13 ноември 2023",
+                source: "Sportal",
+                image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600",
+                content: `<p>Съдържание на статията за футбола...</p>`
+            },
+            {
+                id: 10,
+                title: "Григор Димитров с победа в турнира в Париж",
+                summary: "Българският тенисист продължава с добрите си изяви в ATP турнира.",
+                category: "спорт",
+                date: "12 ноември 2023",
+                source: "Тенис БГ",
+                image: "https://images.unsplash.com/photo-1595435934247-1c635d899732?w=600",
+                content: `<p>Съдържание на статията за тениса...</p>`
+            },
+            {
+                id: 11,
+                title: "Български състезатели с медали от световното по вдигане на тежести",
+                summary: "Националният отбор се завърна с три златни и две сребърни медали.",
+                category: "спорт",
+                date: "11 ноември 2023",
+                source: "БФВТ",
+                image: "https://images.unsplash.com/photo-1536922246285-5a2c0d56b7cb?w=600",
+                content: `<p>Съдържание на статията за вдигането на тежести...</p>`
+            },
+            {
+                id: 12,
+                title: "Лудогорец с убедителна победа в шампионската лига",
+                summary: "Българският шампион надви гостуващия отбор с 3:0 в груповата фаза.",
+                category: "спорт",
+                date: "10 ноември 2023",
+                source: "Gong.bg",
+                image: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?w=600",
+                content: `<p>Съдържание на статията за Лудогорец...</p>`
+            },
+
+            // ТЕХНОЛОГИИ - 4 статии
+            {
+                id: 13,
+                title: "Пробив в изследванията на изкуствения интелект",
+                summary: "Български изследователи разработват иновативен алгоритъм за машинно обучение.",
+                category: "технологии",
+                date: "12 ноември 2023",
+                source: "TechNews",
+                image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600",
+                content: `<p>Съдържание на статията за изкуствения интелект...</p>`
+            },
+            {
+                id: 14,
+                title: "Нова софтуерна компания отваря врати в Пловдив",
+                summary: "Международна технологична фирма създава разработчески център с 200 работни места.",
+                category: "технологии",
+                date: "11 ноември 2023",
+                source: "DevBG",
+                image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600",
+                content: `<p>Съдържание на статията за софтуерната компания...</p>`
+            },
+            {
+                id: 15,
+                title: "5G мрежата вече покрива основните градове в България",
+                summary: "Телекомуникационните оператори завършиха изграждането на 5G инфраструктура.",
+                category: "технологии",
+                date: "10 ноември 2023",
+                source: "Комюникейшънс",
+                image: "https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?w=600",
+                content: `<p>Съдържание на статията за 5G мрежата...</p>`
+            },
+            {
+                id: 16,
+                title: "Киберсигурност: Нови заплахи и решения",
+                summary: "Експерти предупреждават за нарастващия брой кибератаки срещу компании.",
+                category: "технологии",
+                date: "9 ноември 2023",
+                source: "SecurityBG",
+                image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600",
+                content: `<p>Съдържание на статията за киберсигурността...</p>`
+            },
+
+            // ЗДРАВЕ - 4 статии
+            {
+                id: 17,
+                title: "Нови лечения за редки заболявания",
+                summary: "Български учени участват в международен проект за разработване на иновативни терапии.",
+                category: "здраве",
+                date: "11 ноември 2023",
+                source: "Медицина.бг",
+                image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=600",
+                content: `<p>Съдържание на статията за редките заболявания...</p>`
+            },
+            {
+                id: 18,
+                title: "Нова болница ще бъде построена в София",
+                summary: "Строителството на модерна многопрофилна болница ще започне през следващата година.",
+                category: "здраве",
+                date: "10 ноември 2023",
+                source: "Здравно министерство",
+                image: "https://images.unsplash.com/photo-1516549655669-df6654e35d31?w=600",
+                content: `<p>Съдържание на статията за новата болница...</p>`
+            },
+            {
+                id: 19,
+                title: "Проучване: Българите са по-активни в спортните занимания",
+                summary: "Над 40% от населението редовно практикува спорт, показва национално проучване.",
+                category: "здраве",
+                date: "9 ноември 2023",
+                source: "НЗИ",
+                image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600",
+                content: `<p>Съдържание на статията за спорта...</p>`
+            },
+            {
+                id: 20,
+                title: "Иновативна терапия за диабет одобрена в България",
+                summary: "Ново лечение за диабет тип 2 вече е достъпно за българските пациенти.",
+                category: "здраве",
+                date: "8 ноември 2023",
+                source: "Българска диабетна асоциация",
+                image: "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=600",
+                content: `<p>Съдържание на статията за диабета...</p>`
+            }
+        ];
+
+        let currentCategory = 'всички';
+        let displayedNews = 6;
+        const newsPerLoad = 6;
+
+        // Функция за зареждане на новини
+        function loadNews(category = 'всички') {
+            const newsContainer = document.getElementById('newsContainer');
+            currentCategory = category;
+            displayedNews = newsPerLoad;
+            
+            // Симулиране на зареждане
+            newsContainer.innerHTML = '<div style="text-align: center; padding: 2rem;">Зареждане на новини...</div>';
+            
+            setTimeout(() => {
+                const newsToShow = getNewsForCategory(category).slice(0, displayedNews);
+                renderNews(newsToShow, newsContainer);
+                loadTopNews();
+                
+            }, 800);
+        }
+
+        // Функция за зареждане на още новини
+        function loadMoreNews() {
+            const newsContainer = document.getElementById('newsContainer');
+            displayedNews += newsPerLoad;
+            
+            const newsToShow = getNewsForCategory(currentCategory).slice(0, displayedNews);
+            renderNews(newsToShow, newsContainer);
+        }
+
+        // Помощна функция за получаване на новини по категория
+        function getNewsForCategory(category) {
+            if (category === 'всички') {
+                return [...newsDatabase].sort((a, b) => new Date(b.date) - new Date(a.date));
+            }
+            return newsDatabase.filter(news => news.category === category)
+                             .sort((a, b) => new Date(b.date) - new Date(a.date));
+        }
+
+        // Помощна функция за рендиране на новини
+        function renderNews(newsArray, container) {
+            let newsHTML = '';
+            newsArray.forEach(news => {
+                newsHTML += `
+                    <div class="news-card" onclick="openArticle(${news.id})">
+                        <img src="${news.image}" alt="${news.title}" class="news-image">
+                        <div class="news-content">
+                            <span class="news-category">${news.category}</span>
+                            <h3 class="news-title">${news.title}</h3>
+                            <p class="news-summary">${news.summary}</p>
+                            <div class="news-meta">
+                                <span>${news.source}</span>
+                                <span>${news.date}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = newsHTML;
+            
+            // Показване/скриване на бутона "Зареди още"
+            const loadMoreButton = document.querySelector('.load-more');
+            const totalNews = getNewsForCategory(currentCategory).length;
+            if (displayedNews >= totalNews) {
+                loadMoreButton.style.display = 'none';
+            } else {
+                loadMoreButton.style.display = 'block';
+            }
+        }
+
+        // Функция за зареждане на топ новини
+        function loadTopNews() {
+            const topNewsContainer = document.getElementById('topNews');
+            const topNews = newsDatabase.slice(0, 3);
+            
+            let topNewsHTML = '';
+            topNews.forEach(news => {
+                topNewsHTML += `
+                    <div class="news-card" onclick="openArticle(${news.id})" style="margin-bottom: 1rem;">
+                        <div class="news-content">
+                            <span class="news-category">${news.category}</span>
+                            <h4 class="news-title">${news.title}</h4>
+                            <div class="news-meta">${news.date}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            topNewsContainer.innerHTML = topNewsHTML;
+        }
+
+        // Функция за отваряне на статия
+        function openArticle(id) {
+            const article = newsDatabase.find(news => news.id === id);
+            if (article) {
+                document.getElementById('modalTitle').textContent = article.title;
+                document.getElementById('modalBody').innerHTML = article.content;
+                document.getElementById('articleModal').style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Функция за затваряне на модалния прозорец
+        function closeModal() {
+            document.getElementById('articleModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Функция за филтриране на новини по категория
+        function filterNews(category) {
+            // Актуализиране на активния бутон в навигацията
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadNews(category);
+        }
+
+        // Затваряне на модалния прозорец при клик извън него
+        window.onclick = function(event) {
+            const modal = document.getElementById('articleModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            loadNews();
+            
+            // Симулиране на Google AdSense
+            setTimeout(() => {
+                document.getElementById('adHeader').innerHTML = 
+                    '<div style="color: green;">✅ Google AdSense активен</div>' +
+                    '<div style="font-size: 0.9rem; margin-top: 0.5rem;">Реклами се показват тук</div>';
+                
+                document.getElementById('adSidebar1').innerHTML = 
+                    '<div style="color: green;">✅ Рекламна зона</div>' +
+                    '<div style="font-size: 0.9rem; margin-top: 0.5rem;">Препоръчани продукти</div>';
+                
+                document.getElementById('adFooter').innerHTML = 
+                    '<div style="color: green;">✅ Партньорски реклами</div>' +
+                    '<div style="font-size: 0.9rem; margin-top: 0.5rem;">Спонсорирани съдържания</div>';
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
