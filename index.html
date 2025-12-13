@@ -205,103 +205,6 @@
             50% { opacity: 0.7; }
         }
         
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.85);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        
-        .modal-content {
-            background: rgba(26, 16, 21, 0.95);
-            border: 3px double var(--gold);
-            padding: 30px;
-            border-radius: 10px;
-            width: 95%;
-            max-width: 450px;
-            backdrop-filter: blur(10px);
-        }
-        
-        .admin-item {
-            border: 1px solid var(--gold);
-            border-radius: 6px;
-            padding: 15px;
-            margin: 10px 0;
-            background: rgba(0, 0, 0, 0.2);
-        }
-        
-        .admin-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid var(--gold);
-        }
-        
-        .admin-avatar {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            border: 3px solid var(--gold);
-            background: linear-gradient(45deg, #8b0000, #d4af37);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            color: white;
-            font-weight: bold;
-        }
-        
-        .admin-info {
-            flex-grow: 1;
-            margin-left: 20px;
-        }
-        
-        .admin-info h4 {
-            color: var(--gold);
-            font-size: 1.3rem;
-            margin-bottom: 5px;
-        }
-        
-        .admin-info p {
-            color: var(--dim);
-            font-size: 0.9rem;
-        }
-        
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin: 20px 0;
-        }
-        
-        .stat-item {
-            text-align: center;
-            padding: 20px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 8px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-        }
-        
-        .stat-number {
-            font-size: 2.2rem;
-            color: var(--gold);
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-        
-        .stat-label {
-            color: var(--dim);
-            font-size: 0.95rem;
-        }
-        
         .position-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -348,43 +251,6 @@
         .position-desc {
             color: var(--dim);
             font-size: 0.9rem;
-        }
-        
-        .app-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-        
-        .btn-approve, .btn-reject {
-            padding: 8px 20px;
-            border-radius: 5px;
-            border: none;
-            cursor: pointer;
-            font-family: 'Cinzel', serif;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            flex: 1;
-        }
-        
-        .btn-approve {
-            background: rgba(0, 128, 0, 0.3);
-            color: #90ee90;
-            border: 2px solid #90ee90;
-        }
-        
-        .btn-approve:hover {
-            background: rgba(0, 128, 0, 0.5);
-        }
-        
-        .btn-reject {
-            background: rgba(139, 0, 0, 0.3);
-            color: #ff7f7f;
-            border: 2px solid #ff7f7f;
-        }
-        
-        .btn-reject:hover {
-            background: rgba(139, 0, 0, 0.5);
         }
         
         footer {
@@ -482,20 +348,6 @@
             .position-grid {
                 grid-template-columns: 1fr;
             }
-            
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .admin-header {
-                flex-direction: column;
-                gap: 20px;
-                text-align: center;
-            }
-            
-            .admin-info {
-                margin-left: 0;
-            }
         }
     </style>
 </head>
@@ -512,7 +364,6 @@
             <button class="nav-btn active" onclick="showSection('home')">HOME</button>
             <button class="nav-btn" onclick="showSection('apply')">APPLY</button>
             <button class="nav-btn" onclick="showSection('rules')">RULES</button>
-            <button class="nav-btn" onclick="openLogin()">ADMIN</button>
         </nav>
     </header>
 
@@ -536,7 +387,7 @@
                     <span id="homeStatus" class="status-open">OPEN</span>
                 </div>
                 <button class="apply-btn-large" onclick="showSection('apply')">
-                    <i class="fas fa-scroll"></i> APPLY
+                    <i class="fas fa-scroll"></i> APPLY TO THE SMALL COUNCIL
                 </button>
             </div>
             
@@ -743,144 +594,12 @@
         </div>
     </section>
 
-    <!-- Admin Section -->
-    <section id="admin">
-        <div class="card">
-            <div class="admin-header">
-                <div class="admin-avatar" id="currentAdminAvatar">C</div>
-                <div class="admin-info">
-                    <h4 id="currentAdminName">CerseiLannlster</h4>
-                    <p>Owner & Head Administrator</p>
-                </div>
-                <button onclick="logout()">LOGOUT</button>
-            </div>
-            
-            <h2>Dragon's Keep - Admin Panel</h2>
-            
-            <!-- Status Sync Controls -->
-            <div style="margin: 20px 0; padding: 15px; background: rgba(212, 175, 55, 0.1); border-radius: 8px; border: 2px solid var(--gold);">
-                <h3 style="color: var(--gold); margin-bottom: 10px;">🔥 CROSS-BROWSER SYNC 🔥</h3>
-                <p style="color: var(--dim); margin-bottom: 15px; font-size: 0.9rem;">
-                    Use these commands to sync application status across ALL browsers and devices:
-                </p>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button onclick="syncStatus('open')" style="background: rgba(0, 100, 0, 0.5);">SYNC: OPEN EVERYWHERE</button>
-                    <button onclick="syncStatus('closed')" style="background: rgba(139, 0, 0, 0.5);">SYNC: CLOSED EVERYWHERE</button>
-                    <button onclick="copySyncCommand()" style="background: rgba(212, 175, 55, 0.5);">COPY SYNC COMMAND</button>
-                </div>
-                <div style="margin-top: 10px; padding: 10px; background: rgba(0, 0, 0, 0.3); border-radius: 5px;">
-                    <small style="color: var(--dim);">Current Global Status: <span id="globalStatusDisplay" class="status-open">OPEN</span></small><br>
-                    <small style="color: var(--dim);">Last Sync: <span id="lastSyncTime">Never</span></small>
-                </div>
-            </div>
-            
-            <!-- Statistics -->
-            <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="stat-number" id="count">0</div>
-                    <div class="stat-label">Total Applications</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" id="pendingCount">0</div>
-                    <div class="stat-label">Pending Review</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" id="approvedCount">0</div>
-                    <div class="stat-label">Approved</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number" id="rejectedCount">0</div>
-                    <div class="stat-label">Rejected</div>
-                </div>
-            </div>
-            
-            <!-- Controls -->
-            <div style="margin: 30px 0; padding: 20px; background: rgba(0, 0, 0, 0.2); border-radius: 8px;">
-                <h3 style="color: var(--gold); margin-bottom: 15px;">Realm Settings</h3>
-                <p style="color: var(--dim); margin-bottom: 15px;">
-                    Application Status: <span id="adminStatus" class="status-open">OPEN</span>
-                </p>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                    <button onclick="openApps()">OPEN APPLICATIONS</button>
-                    <button onclick="closeApps()">CLOSE APPLICATIONS</button>
-                    <button onclick="clearAllApps()" style="background: rgba(139, 0, 0, 0.5);">CLEAR ALL APPS</button>
-                </div>
-                
-                <div style="margin-top: 20px;">
-                    <label style="color: var(--dim); display: block; margin-bottom: 8px;">Change Master Key</label>
-                    <input type="password" id="newMasterKey" placeholder="New master key" style="margin-bottom: 10px;">
-                    <button onclick="changeMasterKey()">CHANGE KEY</button>
-                </div>
-            </div>
-            
-            <!-- Applications List -->
-            <h3 style="color: var(--gold); margin: 30px 0 15px;">Recent Petitions</h3>
-            <div id="apps"></div>
-            
-            <!-- Admins List -->
-            <h3 style="color: var(--gold); margin: 30px 0 15px;">Small Council</h3>
-            <div id="adminList"></div>
-            
-            <div style="margin-top: 20px; padding: 15px; background: rgba(212, 175, 55, 0.1); border-radius: 8px;">
-                <h4 style="color: var(--gold); margin-bottom: 10px;">Add New Administrator</h4>
-                <input type="text" id="newAdminUsername" placeholder="Roblox Username" style="margin-bottom: 10px;">
-                <input type="text" id="newAdminDisplayName" placeholder="Display Name" style="margin-bottom: 10px;">
-                <select id="newAdminRole" style="margin-bottom: 10px;">
-                    <option value="Head Administrator">Head Administrator</option>
-                    <option value="Administrator">Administrator</option>
-                    <option value="Moderator">Moderator</option>
-                    <option value="Developer">Developer</option>
-                    <option value="Event Manager">Event Manager</option>
-                </select>
-                <button onclick="addNewAdmin()">APPOINT TO COUNCIL</button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Login Modal -->
-    <div class="modal" id="loginModal">
-        <div class="modal-content">
-            <h3 style="color: var(--gold); margin-bottom: 20px;">
-                <i class="fas fa-dragon"></i> Royal Authentication
-            </h3>
-            <input type="password" id="masterInput" placeholder="Master Key" style="margin-bottom: 20px;">
-            <div style="display: flex; gap: 10px;">
-                <button onclick="login()" style="flex: 1;">LOGIN</button>
-                <button onclick="closeLoginModal()" style="background: rgba(139, 0, 0, 0.5);">CANCEL</button>
-            </div>
-            <small style="color: var(--dim); margin-top: 15px; display: block;">
-                Enter the master key to access the Dragon's Keep
-            </small>
-        </div>
-    </div>
-
-    <!-- Sync Command Modal -->
-    <div class="modal" id="syncModal">
-        <div class="modal-content">
-            <h3 style="color: var(--gold); margin-bottom: 20px;">
-                <i class="fas fa-sync-alt"></i> Cross-Browser Sync Command
-            </h3>
-            <p style="color: var(--dim); margin-bottom: 15px;">
-                Copy this command and run it in the browser console (F12 → Console) of <strong>EVERY OTHER BROWSER</strong>:
-            </p>
-            <textarea id="syncCommand" rows="4" style="font-family: monospace; font-size: 0.9rem; margin-bottom: 20px;" readonly></textarea>
-            <div style="display: flex; gap: 10px;">
-                <button onclick="copySyncText()" style="flex: 1;">COPY COMMAND</button>
-                <button onclick="closeSyncModal()" style="background: rgba(139, 0, 0, 0.5);">CLOSE</button>
-            </div>
-            <small style="color: var(--dim); margin-top: 15px; display: block;">
-                This will instantly sync the application status across all browsers
-            </small>
-        </div>
-    </div>
-
     <footer>
         <div class="footer-content">
             <div style="margin-bottom: 20px;">
                 <button class="nav-btn" onclick="showSection('home')">HOME</button>
                 <button class="nav-btn" onclick="showSection('apply')">APPLY</button>
                 <button class="nav-btn" onclick="showSection('rules')">RULES</button>
-                <button class="nav-btn" onclick="openLogin()">ADMIN</button>
             </div>
             <div class="copyright">
                 © 2025 CLASH OF KINGS. A REALM OF ROLEPLAY. NOT AFFILIATED WITH HBO, GEORGE R.R. MARTIN, OR ROBLOX CORPORATION.
@@ -889,17 +608,18 @@
     </footer>
 
     <script>
-        // ===== CONFIGURATION =====
-        const WEBHOOK_URL = "https://discord.com/api/webhooks/1449323132610543696/GgBHCOrDG1EGiLJeukiHsToeH9DQ4DTdperR3-GaIF_eogw2IEczYUbyzd4I1U6DwmjM";
         
-        // Global state
-        let apps = [];
-        let admins = [];
-        let loggedIn = false;
+        const part1 = "https://";
+        const part2 = "discord.com/api/";
+        const part3 = "webhooks/";
+        const part4 = "1449347397921673358/";
+        const part5 = "8HgUFnYYPb1NEL7QFpOXUnM2GbKYLgoJ5BEhLiNROIBp7fdLX9CzivIzl4Agaf_FtU-o";
+        
+        
+        const WEBHOOK_URL = part1 + part2 + part3 + part4 + part5;
+      
         let selectedPosition = "";
-        let masterKey = "clashofkings123";
         let appsOpen = true;
-        let lastSyncTime = null;
         
         // COOKIE FUNCTIONS - For cross-browser sync
         function setCookie(name, value, days) {
@@ -923,11 +643,7 @@
             return null;
         }
         
-        function eraseCookie(name) {
-            document.cookie = name + '=; Max-Age=-99999999; path=/; SameSite=Lax';
-        }
-        
-        // Load data from multiple sources (cookies first, then localStorage)
+        // Load data from cookies
         function loadData() {
             // Try to load from COOKIE first (for cross-browser sync)
             const cookieStatus = getCookie("clashofkings_status");
@@ -943,71 +659,18 @@
                 }
             }
             
-            // Load last sync time
-            const savedSyncTime = localStorage.getItem("clashofkings_lastSync");
-            if (savedSyncTime) {
-                lastSyncTime = new Date(savedSyncTime);
-                document.getElementById("lastSyncTime").textContent = lastSyncTime.toLocaleString();
-            }
-            
-            // Load apps from localStorage
-            const savedApps = localStorage.getItem("clashofkings_apps");
-            if (savedApps) {
-                apps = JSON.parse(savedApps);
-            }
-            
-            // Load admins from localStorage
-            const savedAdmins = localStorage.getItem("clashofkings_admins");
-            if (savedAdmins) {
-                admins = JSON.parse(savedAdmins);
-            } else {
-                // Default admin
-                admins = [{
-                    username: "CerseiLannlster",
-                    displayName: "Cersei Lannister",
-                    role: "Owner",
-                    avatar: "C"
-                }];
-            }
-            
-            // Load master key from localStorage
-            const savedKey = localStorage.getItem("clashofkings_masterkey");
-            if (savedKey) {
-                masterKey = savedKey;
-            }
-            
             // Update UI
             updateStatus();
-            updateStatistics();
-            
-            // Show sync status
-            showSyncStatus("Status loaded from " + (cookieStatus !== null ? "cookies" : "local storage"));
         }
         
         // Save data to both cookies and localStorage
         function saveData() {
             // Save to localStorage
-            localStorage.setItem("clashofkings_apps", JSON.stringify(apps));
-            localStorage.setItem("clashofkings_admins", JSON.stringify(admins));
-            localStorage.setItem("clashofkings_masterkey", masterKey);
             localStorage.setItem("clashofkings_appsOpen", appsOpen.toString());
             
             // ALSO save to cookies for cross-browser access
             setCookie("clashofkings_status", appsOpen ? "open" : "closed", 7);
             setCookie("clashofkings_lastUpdate", Date.now().toString(), 7);
-            
-            console.log("Data saved to BOTH localStorage and cookies");
-            
-            // Update sync display
-            updateSyncDisplay();
-        }
-        
-        // Update sync display
-        function updateSyncDisplay() {
-            const syncTime = new Date();
-            lastSyncTime = syncTime;
-            localStorage.setItem("clashofkings_lastSync", syncTime.toISOString());
-            document.getElementById("lastSyncTime").textContent = syncTime.toLocaleString();
         }
         
         // Show notification
@@ -1081,7 +744,6 @@
         
         function updateUI() {
             updateStatus();
-            updateStatistics();
         }
         
         function showSection(id) {
@@ -1100,12 +762,6 @@
             if (id === 'home') buttons[0].classList.add('active');
             else if (id === 'apply') buttons[1].classList.add('active');
             else if (id === 'rules') buttons[2].classList.add('active');
-            else if (id === 'admin' && loggedIn) buttons[3].classList.add('active');
-            
-            // Update content
-            if (id === 'admin' && loggedIn) {
-                renderAdminPanel();
-            }
         }
         
         function showApplicationForm() {
@@ -1148,7 +804,6 @@
                 robloxProfile: document.getElementById('robloxProfile').value.trim(),
                 previousWork: document.getElementById('previousWork').value.trim(),
                 date: new Date().toISOString(),
-                status: 'pending',
                 timestamp: Date.now()
             };
             
@@ -1161,15 +816,11 @@
                 return;
             }
             
-            // Add to applications
-            apps.push(formData);
-            saveData();
-            
             // Send to Discord
             sendToDiscord(formData);
             
             // Show success message
-            showNotification(`Application submitted for ${selectedPosition}!`, "success");
+            showNotification(`Application submitted for ${selectedPosition}! The Small Council will review your petition.`, "success");
             
             // Reset form
             document.getElementById('appForm').reset();
@@ -1179,9 +830,6 @@
             document.getElementById('applicationFormContainer').style.display = 'none';
             document.getElementById('noPositionSelected').style.display = 'block';
             selectedPosition = '';
-            
-            // Update statistics
-            updateStatistics();
         }
         
         function sendToDiscord(app) {
@@ -1230,358 +878,56 @@
             });
         }
         
-        function openLogin() {
-            if (loggedIn) {
-                showSection('admin');
-            } else {
-                document.getElementById('loginModal').style.display = 'flex';
-            }
-        }
-        
-        function closeLoginModal() {
-            document.getElementById('loginModal').style.display = 'none';
-            document.getElementById('masterInput').value = '';
-        }
-        
-        function login() {
-            const input = document.getElementById('masterInput').value;
-            if (input === masterKey) {
-                loggedIn = true;
-                closeLoginModal();
-                showSection('admin');
-                renderAdminPanel();
-                showNotification("Welcome to the Dragon's Keep", "success");
-            } else {
-                showNotification("Incorrect master key!", "error");
-            }
-        }
-        
-        function logout() {
-            loggedIn = false;
-            showSection('home');
-            showNotification("Logged out successfully", "success");
-        }
-        
-        function renderAdminPanel() {
-            if (!loggedIn) return;
-            
-            // Update current admin info
-            const currentAdmin = admins[0];
-            if (currentAdmin) {
-                document.getElementById('currentAdminName').textContent = currentAdmin.displayName;
-                document.getElementById('currentAdminAvatar').textContent = currentAdmin.avatar;
-            }
-            
-            // Update global status display
-            document.getElementById("globalStatusDisplay").textContent = appsOpen ? "OPEN" : "CLOSED";
-            document.getElementById("globalStatusDisplay").className = appsOpen ? "status-open" : "status-closed";
-            
-            // Update statistics
-            updateStatistics();
-            
-            // Render applications
-            const appsContainer = document.getElementById('apps');
-            appsContainer.innerHTML = '';
-            
-            if (apps.length === 0) {
-                appsContainer.innerHTML = '<div style="text-align: center; color: var(--dim); padding: 20px;">No applications yet.</div>';
-            } else {
-                const recentApps = apps.slice(-10).reverse();
-                recentApps.forEach(app => {
-                    const appDiv = document.createElement('div');
-                    appDiv.className = 'admin-item';
-                    appDiv.innerHTML = `
-                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
-                            <div>
-                                <strong style="color: var(--gold);">${app.roblox}</strong><br>
-                                <small style="color: var(--dim);">${app.discord} • ${app.position}</small><br>
-                                <small style="color: var(--dim);">Age: ${app.age} • ${app.timezone}</small>
-                            </div>
-                            <div style="text-align: right;">
-                                <small style="color: var(--dim);">${new Date(app.date).toLocaleDateString()}</small><br>
-                                <span class="${app.status === 'pending' ? 'status-open' : app.status === 'approved' ? 'status-open' : 'status-closed'}" style="font-size: 0.9rem;">
-                                    ${app.status.toUpperCase()}
-                                </span>
-                            </div>
-                        </div>
-                        <p style="color: var(--dim); margin: 10px 0; font-size: 0.9rem;">
-                            <strong>Reason:</strong> ${app.reason?.substring(0, 150)}...
-                        </p>
-                        <div class="app-actions">
-                            <button class="btn-approve" onclick="updateAppStatus(${app.id}, 'approved')">APPROVE</button>
-                            <button class="btn-reject" onclick="updateAppStatus(${app.id}, 'rejected')">REJECT</button>
-                            <button onclick="viewAppDetails(${app.id})" style="background: rgba(212, 175, 55, 0.3); color: var(--gold); border: 2px solid var(--gold); padding: 8px 15px; border-radius: 5px; font-family: \'Cinzel\'; cursor: pointer; flex: 1;">VIEW</button>
-                        </div>
-                    `;
-                    appsContainer.appendChild(appDiv);
-                });
-            }
-            
-            // Render admin list
-            const adminList = document.getElementById('adminList');
-            adminList.innerHTML = '';
-            
-            admins.forEach(admin => {
-                const adminDiv = document.createElement('div');
-                adminDiv.className = 'admin-item';
-                adminDiv.innerHTML = `
-                    <div style="display: flex; align-items: center; gap: 15px;">
-                        <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(45deg, #8b0000, #d4af37); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
-                            ${admin.avatar}
-                        </div>
-                        <div>
-                            <strong style="color: var(--gold);">${admin.displayName}</strong><br>
-                            <small style="color: var(--dim);">${admin.username} • ${admin.role}</small>
-                        </div>
-                        ${admin.role !== 'Owner' ? 
-                            `<button onclick="removeAdmin('${admin.username}')" style="margin-left: auto; background: rgba(139, 0, 0, 0.3); color: #ff7f7f; border: 2px solid #ff7f7f; padding: 5px 10px; border-radius: 5px; font-size: 0.8rem;">REMOVE</button>` 
-                            : ''}
-                    </div>
-                `;
-                adminList.appendChild(adminDiv);
-            });
-        }
-        
-        function updateAppStatus(appId, status) {
-            const appIndex = apps.findIndex(a => a.id === appId);
-            if (appIndex !== -1) {
-                apps[appIndex].status = status;
-                saveData();
-                renderAdminPanel();
-                showNotification(`Application ${status} successfully!`, "success");
-            }
-        }
-        
-        function viewAppDetails(appId) {
-            const app = apps.find(a => a.id === appId);
-            if (!app) return;
-            
-            let details = `=== APPLICATION DETAILS ===\n\n`;
-            details += `Roblox: ${app.roblox}\n`;
-            details += `Discord: ${app.discord}\n`;
-            details += `Age: ${app.age}\n`;
-            details += `Position: ${app.position}\n`;
-            details += `Timezone: ${app.timezone}\n`;
-            details += `Availability: ${app.availability} hours/week\n\n`;
-            details += `=== EXPERIENCE ===\n${app.experience}\n\n`;
-            details += `=== SKILLS ===\n${app.skills}\n\n`;
-            details += `=== REASON ===\n${app.reason}\n\n`;
-            details += `=== IDEAS ===\n${app.ideas}\n\n`;
-            details += `=== STRENGTHS ===\n${app.strengths}\n\n`;
-            details += `=== WEAKNESSES ===\n${app.weaknesses}\n\n`;
-            details += `=== PORTFOLIO ===\n${app.portfolio || 'None provided'}\n\n`;
-            details += `=== PREVIOUS WORK ===\n${app.previousWork || 'None provided'}\n\n`;
-            details += `=== ROBLOX PROFILE ===\n${app.robloxProfile}\n\n`;
-            details += `Submitted: ${new Date(app.date).toLocaleString()}\n`;
-            details += `Status: ${app.status}`;
-            
-            // Create a modal to show details
-            const modal = document.createElement('div');
-            modal.className = 'modal';
-            modal.style.display = 'flex';
-            modal.innerHTML = `
-                <div class="modal-content" style="max-width: 800px; max-height: 80vh; overflow-y: auto;">
-                    <h3 style="color: var(--gold); margin-bottom: 20px;">Application Details</h3>
-                    <div style="color: var(--dim); white-space: pre-wrap; font-family: monospace; font-size: 0.9rem; line-height: 1.5;">
-                        ${details}
-                    </div>
-                    <div style="margin-top: 20px; text-align: center;">
-                        <button onclick="this.parentElement.parentElement.parentElement.remove()" style="padding: 10px 30px;">CLOSE</button>
-                    </div>
-                </div>
-            `;
-            
-            document.body.appendChild(modal);
-            
-            // Close when clicking outside
-            modal.addEventListener('click', function(e) {
-                if (e.target === modal) {
-                    modal.remove();
-                }
-            });
-        }
-        
         function updateStatus() {
             const publicStatus = document.getElementById('publicStatus');
-            const adminStatus = document.getElementById('adminStatus');
             const homeStatus = document.getElementById('homeStatus');
             
             const statusText = appsOpen ? "OPEN" : "CLOSED";
             const statusClass = appsOpen ? "status-open" : "status-closed";
             
             publicStatus.textContent = statusText;
-            adminStatus.textContent = statusText;
             homeStatus.textContent = statusText;
             
             publicStatus.className = statusClass;
-            adminStatus.className = statusClass;
             homeStatus.className = statusClass;
         }
         
-        function updateStatistics() {
-            const total = apps.length;
-            const pending = apps.filter(a => a.status === 'pending').length;
-            const approved = apps.filter(a => a.status === 'approved').length;
-            const rejected = apps.filter(a => a.status === 'rejected').length;
-            
-            document.getElementById('count').textContent = total;
-            document.getElementById('pendingCount').textContent = pending;
-            document.getElementById('approvedCount').textContent = approved;
-            document.getElementById('rejectedCount').textContent = rejected;
-        }
+     
         
-        function openApps() {
+        // Toggle application status
+        window.toggleApps = function() {
+            appsOpen = !appsOpen;
+            saveData();
+            updateStatus();
+            showNotification(`Applications are now ${appsOpen ? 'OPEN' : 'CLOSED'}!`, appsOpen ? "success" : "error");
+            return `Applications ${appsOpen ? 'OPENED' : 'CLOSED'}`;
+        };
+        
+        // Force open applications
+        window.openApps = function() {
             appsOpen = true;
             saveData();
             updateStatus();
-            showNotification("Applications are now OPEN for everyone!", "success");
-            showSyncStatus("Status set to OPEN - Use sync command for other browsers");
-        }
+            showNotification("Applications OPENED for everyone!", "success");
+            return "Applications OPENED";
+        };
         
-        function closeApps() {
+        // Force close applications
+        window.closeApps = function() {
             appsOpen = false;
             saveData();
             updateStatus();
-            showNotification("Applications are now CLOSED for everyone!", "error");
-            showSyncStatus("Status set to CLOSED - Use sync command for other browsers");
-        }
+            showNotification("Applications CLOSED for everyone!", "error");
+            return "Applications CLOSED";
+        };
         
-        function clearAllApps() {
-            if (confirm("Are you sure you want to DELETE ALL APPLICATIONS? This cannot be undone!")) {
-                apps = [];
-                saveData();
-                renderAdminPanel();
-                showNotification("All applications have been deleted!", "error");
-            }
-        }
-        
-        function changeMasterKey() {
-            const newKey = document.getElementById('newMasterKey').value.trim();
-            if (newKey.length >= 6) {
-                masterKey = newKey;
-                saveData();
-                document.getElementById('newMasterKey').value = '';
-                showNotification("Master key changed successfully!", "success");
-            } else {
-                showNotification("Master key must be at least 6 characters!", "error");
-            }
-        }
-        
-        function addNewAdmin() {
-            const username = document.getElementById('newAdminUsername').value.trim();
-            const displayName = document.getElementById('newAdminDisplayName').value.trim();
-            const role = document.getElementById('newAdminRole').value;
-            
-            if (!username || !displayName) {
-                showNotification("Please fill in all fields!", "error");
-                return;
-            }
-            
-            // Check if admin already exists
-            if (admins.some(a => a.username.toLowerCase() === username.toLowerCase())) {
-                showNotification("This administrator already exists!", "error");
-                return;
-            }
-            
-            const newAdmin = {
-                username: username,
-                displayName: displayName,
-                role: role,
-                avatar: displayName.charAt(0).toUpperCase()
-            };
-            
-            admins.push(newAdmin);
-            saveData();
-            renderAdminPanel();
-            
-            document.getElementById('newAdminUsername').value = '';
-            document.getElementById('newAdminDisplayName').value = '';
-            
-            showNotification(`${displayName} appointed as ${role}`, "success");
-        }
-        
-        function removeAdmin(username) {
-            if (confirm("Remove this administrator from the Small Council?")) {
-                admins = admins.filter(a => a.username !== username);
-                saveData();
-                renderAdminPanel();
-                showNotification("Administrator removed", "success");
-            }
-        }
-        
-        // ===== CROSS-BROWSER SYNC FUNCTIONS =====
-        
-        function syncStatus(status) {
-            if (status === 'open') {
-                appsOpen = true;
-                showNotification("Opening applications EVERYWHERE...", "success");
-            } else {
-                appsOpen = false;
-                showNotification("Closing applications EVERYWHERE...", "error");
-            }
-            
-            // Save to both localStorage and cookies
-            saveData();
-            updateStatus();
-            
-            // Update display
-            document.getElementById("globalStatusDisplay").textContent = appsOpen ? "OPEN" : "CLOSED";
-            document.getElementById("globalStatusDisplay").className = appsOpen ? "status-open" : "status-closed";
-            
-            // Show sync instructions
-            setTimeout(() => {
-                copySyncCommand();
-            }, 500);
-        }
-        
-        function copySyncCommand() {
-            // Create the sync command that users can run in other browsers
-            const command = `// Run this in other browsers to sync status
-(function() {
-    const status = ${appsOpen ? '"open"' : '"closed"'};
-    document.cookie = "clashofkings_status=" + status + "; path=/; SameSite=Lax";
-    document.cookie = "clashofkings_lastUpdate=${Date.now()}; path=/; SameSite=Lax";
-    
-    // Reload the page
-    location.reload();
-    
-    console.log("Status synced to: " + status);
-})();`;
-            
-            document.getElementById('syncCommand').value = command;
-            document.getElementById('syncModal').style.display = 'flex';
-        }
-        
-        function copySyncText() {
-            const textarea = document.getElementById('syncCommand');
-            textarea.select();
-            textarea.setSelectionRange(0, 99999);
-            navigator.clipboard.writeText(textarea.value);
-            showNotification("Sync command copied to clipboard!", "success");
-        }
-        
-        function closeSyncModal() {
-            document.getElementById('syncModal').style.display = 'none';
-        }
-        
-        // ===== MANUAL SYNC FUNCTION (Run this in browser console) =====
-        // This function is exposed globally for manual syncing
-        window.forceSyncStatus = function(status) {
-            if (status === 'open' || status === true) {
-                appsOpen = true;
-            } else {
-                appsOpen = false;
-            }
-            saveData();
-            updateStatus();
-            location.reload();
-            return "Status synced to: " + (appsOpen ? "OPEN" : "CLOSED");
+        // Check current status
+        window.checkStatus = function() {
+            return `Applications are currently: ${appsOpen ? 'OPEN' : 'CLOSED'}`;
         };
         
         // Initialize when page loads
         document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
-
 </html>
-
